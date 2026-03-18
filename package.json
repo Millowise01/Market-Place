@@ -1,0 +1,25 @@
+{
+  "name": "market-place",
+  "version": "1.0.0",
+  "description": "Pair Programming Assignment\r Digital Marketplace Management System for African Urban Markets\r Scenario\r You are building a Digital Marketplace Management System for African entrepreneurs who manage multiple vendor stalls across major city markets such as Kigali, Lagos, and Nairobi.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Millowise01/Market-Place.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Millowise01/Market-Place/issues"
+  },
+  "homepage": "https://github.com/Millowise01/Market-Place#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.3.1"
+  }
+}
