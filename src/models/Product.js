@@ -26,6 +26,11 @@ const productSchema = new Schema({
     },
     unit: {
         type: String
+    },
+    productType: {
+        type: String,
+        enum: ['Perishable', 'Electronic', 'Fashion', 'General'],
+        default: 'General'
     }
 }, { timestamps: true });
 

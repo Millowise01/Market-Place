@@ -3,7 +3,7 @@ class BaseController {
         this.model = model;
     }
 
-    async create(req, res) {
+    create = async (req, res) => {
         try {
             const document = new this.model(req.body);
             await document.save();
@@ -13,7 +13,7 @@ class BaseController {
         }
     }
 
-    async getAll(req, res) {
+    getAll = async (req, res) => {
         try {
             const documents = await this.model.find({});
             res.send(documents);
@@ -22,7 +22,7 @@ class BaseController {
         }
     }
 
-    async getById(req, res) {
+    getById = async (req, res) => {
         try {
             const document = await this.model.findById(req.params.id);
             if (!document) {
@@ -34,11 +34,11 @@ class BaseController {
         }
     }
 
-    async update(req, res) {
+    update = async (req, res) => {
         try {
             const document = await this.model.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
             if (!document) {
-                return res.status(4G4).send();
+                return res.status(404).send();
             }
             res.send(document);
         } catch (error) {
@@ -46,7 +46,7 @@ class BaseController {
         }
     }
 
-    async delete(req, res) {
+    delete = async (req, res) => {
         try {
             const document = await this.model.findByIdAndDelete(req.params.id);
             if (!document) {

@@ -14,6 +14,7 @@ app.use('/api/products', require('./routes/productRoutes'));
 app.use('/api/sales', require('./routes/saleRoutes'));
 app.use('/api/markets', require('./routes/marketRoutes'));
 app.use('/api/stalls', require('./routes/stallRoutes'));
+app.use('/api/analytics', require('./routes/analyticsRoutes'));
 
 const PORT = process.env.PORT || 3000;
 

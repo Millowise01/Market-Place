@@ -85,7 +85,7 @@ digital-marketplace-system/
 |   |   |-- Stall.js
 |   |   |-- Product.js
 |   |   |-- Sale.js
-|   |   `-- Market.js
+|   |`-- Market.js
 |   |-- controllers/
 |   |   |-- BaseController.js
 |   |   |-- VendorController.js
@@ -94,14 +94,14 @@ digital-marketplace-system/
 |   |   `-- AnalyticsController.js
 |   |-- services/
 |   |   |-- inventoryService.js
-|   |   `-- pricingService.js
+|   |`-- pricingService.js
 |   |-- routes/
 |   |   |-- vendorRoutes.js
 |   |   |-- productRoutes.js
 |   |   |-- saleRoutes.js
 |   |   `-- analyticsRoutes.js
 |   |-- utils/
-|   |   `-- reportHelpers.js
+|   |`-- reportHelpers.js
 |   `-- app.js
 |
 |-- package.json
@@ -478,7 +478,7 @@ Start the server
 4. API Endpoints
 Document all major endpoints.
 
-5. Pair Programming Reflection
+1. Pair Programming Reflection
 Include:
 
 Who worked on what

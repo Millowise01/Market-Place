@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const vendorController = require('../controllers/VendorController');
+const cache = require('../utils/cache');
 
 // GET /api/vendors
-router.get('/', vendorController.getAll);
+router.get('/', cache('vendors'), vendorController.getAll);
 
 // POST /api/vendors
 router.post('/', vendorController.create);

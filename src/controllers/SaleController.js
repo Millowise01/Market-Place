@@ -1,56 +1,27 @@
 const Sale = require('../models/Sale');
+const BaseController = require('./BaseController');
 
-class SaleController {
-    async create(req, res) {
-        try {
-            const sale = new Sale(req.body);
-            await sale.save();
-            res.status(201).send(sale);
-        } catch (error) {
-            res.status(400).send(error);
-        }
+class SaleController extends BaseController {
+    constructor() {
+        super(Sale);
     }
 
-    async getAll(req, res) {
+    getAll = async (req, res) => {
         try {
-            const sales = await Sale.find({}).populate('vendor').populate('product');
-            res.send(sales);
+            const documents = await this.model.find({}).populate('vendor').populate('product');
+            res.send(documents);
         } catch (error) {
             res.status(500).send(error);
         }
     }
 
-    async getById(req, res) {
+    getById = async (req, res) => {
         try {
-            const sale = await Sale.findById(req.params.id).populate('vendor').populate('product');
-            if (!sale) {
+            const document = await this.model.findById(req.params.id).populate('vendor').populate('product');
+            if (!document) {
                 return res.status(404).send();
             }
-            res.send(sale);
-        } catch (error) {
-            res.status(500).send(error);
-        }
-    }
-
-    async update(req, res) {
-        try {
-            const sale = await Sale.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
-            if (!sale) {
-                return res.status(404).send();
-            }
-            res.send(sale);
-        } catch (error) {
-            res.status(400).send(error);
-        }
-    }
-
-    async delete(req, res) {
-        try {
-            const sale = await Sale.findByIdAndDelete(req.params.id);
-            if (!sale) {
-                return res.status(404).send();
-            }
-            res.send(sale);
+            res.send(document);
         } catch (error) {
             res.status(500).send(error);
         }
